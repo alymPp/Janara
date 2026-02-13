@@ -1,326 +1,402 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Valentine?</title>
-  <style>
-    :root{
-      --bg:#fff7fb;
-      --card:#ffffffcc;
-      --text:#2b2b2b;
-      --muted:#6b6b6b;
-      --yes:#31c56b;
-      --no:#ff5b6a;
-      --shadow: 0 10px 30px rgba(0,0,0,.08);
-      --radius: 22px;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Valentine</title>
 
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      background: radial-gradient(1200px 600px at 50% 20%, #ffe3f0 0%, var(--bg) 50%, #fff 100%);
-      color:var(--text);
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:18px;
-      overflow:hidden;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
 
-    .card{
-      width:min(520px, 100%);
-      background:var(--card);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,.7);
-      box-shadow: var(--shadow);
-      border-radius: var(--radius);
-      padding: 22px 18px;
-      text-align:center;
-      position:relative;
-    }
+<style>
+  :root{
+    --pink:#ff4f8b;
+    --bg1:#ffe3f0;
+    --bg2:#ffffff;
+    --shadow: 0 20px 60px rgba(0,0,0,.10);
+    --radius: 24px;
 
-    .title{
-      font-size: clamp(24px, 4vw, 34px);
-      margin: 8px 0 6px;
-      letter-spacing: .2px;
-    }
+    --yes:#31c56b;
+    --no:#ff5b6a;
 
-    .subtitle{
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    /* spacing scales nicely across devices */
+    --pad: clamp(18px, 4vw, 34px);
+  }
 
-    .bear{
-      width: 130px;
-      height: 130px;
-      object-fit: contain;
-      margin: 6px auto 10px;
-      display:block;
-      filter: drop-shadow(0 10px 12px rgba(0,0,0,.08));
-      animation: floaty 2.6s ease-in-out infinite;
-    }
+  *{ box-sizing:border-box; }
 
-    @keyframes floaty{
-      0%,100%{ transform: translateY(0) }
-      50%{ transform: translateY(-7px) }
-    }
+  body{
+    margin:0;
+    min-height:100svh; /* better on mobile */
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:
+      calc(14px + env(safe-area-inset-top))
+      calc(14px + env(safe-area-inset-right))
+      calc(14px + env(safe-area-inset-bottom))
+      calc(14px + env(safe-area-inset-left));
+    overflow:hidden;
 
-    .question{
-      font-size: 18px;
-      margin: 8px 0 16px;
-    }
+    background:
+      radial-gradient(900px 500px at 50% 20%, var(--bg1) 0%, #fff7fb 45%, var(--bg2) 100%);
+    font-family:'Quicksand', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color:#2b2b2b;
+  }
 
-    .btnRow{
-      display:flex;
-      justify-content:center;
-      gap: 12px;
-      flex-wrap:wrap;
-      margin-top: 6px;
-    }
+  canvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+  }
 
+  .card{
+    width: min(520px, 100%);
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: var(--pad);
+    text-align:center;
+    border: 1px solid rgba(255,255,255,.7);
+  }
+
+  .bear{
+    width: clamp(92px, 22vw, 130px);
+    height: auto;
+    display:block;
+    margin: 0 auto 10px;
+    filter: drop-shadow(0 10px 12px rgba(0,0,0,.08));
+    animation: floaty 2.6s ease-in-out infinite;
+  }
+
+  @keyframes floaty{
+    0%,100%{ transform: translateY(0) }
+    50%{ transform: translateY(-7px) }
+  }
+
+  .title{
+    font-family:'Pacifico', cursive;
+    font-size: clamp(26px, 6vw, 40px);
+    color: var(--pink);
+    margin: 6px 0 6px;
+    line-height: 1.15;
+    animation: fadeIn 1s;
+    word-break: break-word;
+  }
+
+  .subtitle{
+    font-size: clamp(13px, 3.6vw, 16px);
+    color:#666;
+    margin: 0 0 12px;
+    animation: fadeIn 1.3s;
+  }
+
+  .question{
+    font-size: clamp(16px, 4.6vw, 22px);
+    margin: 12px 0 18px;
+    animation: pulse 2s infinite;
+  }
+
+  .btnRow{
+    display:flex;
+    gap: 12px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top: 6px;
+  }
+
+  button{
+    border:none;
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-size: clamp(15px, 4vw, 17px);
+    cursor:pointer;
+    box-shadow: 0 10px 18px rgba(0,0,0,.08);
+    transition: transform .18s ease, filter .18s ease, opacity .18s ease;
+    user-select:none;
+
+    /* make buttons fit nicely on small screens */
+    min-width: 120px;
+    max-width: 260px;
+    width: clamp(140px, 42vw, 180px);
+  }
+
+  button:active{ transform: translateY(1px) scale(.99); }
+
+  #yesBtn{
+    background: var(--yes);
+    color:#fff;
+    transform-origin:center;
+  }
+
+  #noBtn{
+    background: var(--no);
+    color:#fff;
+    opacity: .95;
+  }
+
+  .hidden{ display:none; }
+
+  .yay{
+    font-family:'Pacifico', cursive;
+    font-size: clamp(28px, 7vw, 44px);
+    color: var(--pink);
+    margin: 2px 0 10px;
+    animation: pop .7s ease;
+    line-height: 1.1;
+  }
+
+  .smallText{
+    margin: 0 0 10px;
+    font-size: clamp(14px, 4vw, 16px);
+    color:#444;
+  }
+
+  .photoWrap{
+    width: 100%;
+    max-width: 420px;
+    margin: 12px auto 10px;
+    border-radius: 20px;
+    overflow:hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255,255,255,.7);
+    aspect-ratio: 4 / 3; /* keeps it nice on all screens */
+  }
+
+  .photoWrap img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit: cover;
+  }
+
+  .footerNote{
+    color:#666;
+    font-size: clamp(12px, 3.6vw, 14px);
+    margin-top: 8px;
+  }
+
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(14px)}
+    to{opacity:1; transform:translateY(0)}
+  }
+
+  @keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.04)}
+    100%{transform:scale(1)}
+  }
+
+  @keyframes pop{
+    from{transform:scale(.6); opacity:0}
+    to{transform:scale(1); opacity:1}
+  }
+
+  /* Extra small phones */
+  @media (max-width: 360px){
     button{
-      border:0;
-      padding: 12px 18px;
-      border-radius: 14px;
-      font-size: 16px;
-      cursor:pointer;
-      transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
-      box-shadow: 0 10px 20px rgba(0,0,0,.08);
-      user-select:none;
+      width: 100%;
+      min-width: 0;
     }
+    .btnRow{ gap: 10px; }
+  }
 
-    button:active{ transform: translateY(1px) scale(.99); }
-
-    #yesBtn{
-      background: var(--yes);
-      color:white;
-      transform-origin: center;
-    }
-
-    #noBtn{
-      background: var(--no);
-      color:white;
-      opacity: .95;
-    }
-
-    /* “puuung-ish” cute tiny stickers */
-    .sticker{
-      position:absolute;
-      font-size: 18px;
-      opacity:.45;
-      filter: blur(.1px);
-      animation: drift 6s ease-in-out infinite;
-    }
-    .s1{top:14px; left:16px; animation-delay:0s}
-    .s2{top:18px; right:18px; animation-delay:1.2s}
-    .s3{bottom:14px; left:22px; animation-delay:2.4s}
-    .s4{bottom:14px; right:22px; animation-delay:3.1s}
-    @keyframes drift{
-      0%,100%{ transform: translateY(0) rotate(0deg) }
-      50%{ transform: translateY(-10px) rotate(4deg) }
-    }
-
-    /* celebration screen */
-    .hidden{ display:none; }
-
-    .yesScreen{
-      text-align:center;
-      padding: 10px 6px 4px;
-    }
-
-    .yay{
-      font-size: clamp(22px, 4vw, 30px);
-      margin: 6px 0 10px;
-      line-height: clamp(22px, 4vw, 30px);
-    }
-
-    .photoWrap{
-      width: min(340px, 100%);
-      height: 350px;
-      background-position: bottom ;
-      margin: 10px auto 10px;
-      border-radius: 20px;
-      overflow:hidden;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,.7);
-      transform: translateZ(0);
-    }
-
-    .photoWrap img{
-      width:100%;
-      display:block;
-      object-fit: cover;
-    }
-
-    .smallNote{
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 10px;
-    }
-
-    canvas{
-      position: fixed;
-      inset:0;
-      pointer-events:none;
-    }
-  </style>
+  /* Respect “reduce motion” accessibility */
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
 </head>
 
 <body>
-  <canvas id="confetti"></canvas>
+<canvas id="canvas"></canvas>
 
-  <div class="card" id="card">
-    <div class="sticker s1">💗</div>
-    <div class="sticker s2">✨</div>
-    <div class="sticker s3">🌸</div>
-    <div class="sticker s4">💌</div>
+<div class="card">
+  <!-- ASK SCREEN -->
+  <div id="askScreen">
+    <img src="assets/bear.gif" class="bear" alt="cute bear"/>
 
-    <!-- ASK SCREEN -->
-    <div id="askScreen">
-      <img class="bear" src="assets/bear.gif" alt="cute bear"/>
-      <h1 class="title">For my Baby 🥰</h1>
-      <p class="subtitle">this little page just for you, Janym✨</p>
+    <div class="title">To my favorite person 💖</div>
+    <div class="subtitle">I made this little page just for you ✨</div>
 
-      <div class="btnRow">
-        <button id="yesBtn">Yes</button>
-        <button id="noBtn">No</button>
-      </div>
-    </div>
+    <div class="question" id="questionText">Will you be my Valentine? 🌷</div>
 
-    <!-- YES SCREEN -->
-    <div id="yesScreen" class="yesScreen hidden">
-      <div class="yay" id="yayText">⁠С тобой каждый день становится особенным. Пусть наша история только начинается. 😘</div>
-
-      <div class="photoWrap">
-        <img src="assets/us.jpg" alt="us"/>
-      </div>
-
-      <div class="smallNote">Happy Valentine’s Day, Janym!🌷</div>
+    <div class="btnRow">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
     </div>
   </div>
 
-  <script>
-    // --- Text sequence for "No" clicks (20+) ---
-    const noTexts = [
-      "Are you sure? 🥺",
-      "Really sure?",
-      "Like… 100% sure?",
-      "Think again 😳",
-      "Please reconsider 🫶",
-      "My heart is getting nervous 💓",
-      "Don’t do this to me 😭",
-      "Last chance… maybe?",
-      "Are you absolutely sure??",
-      "I’ll be extra nice, promise 😇",
-      "Okay but… why no? 😔",
-      "You’re breaking my tiny pixel heart 💔",
-      "Let’s pretend you clicked Yes 😄",
-      "I’m gonna ask again nicely…",
-      "Still no? 🥲",
-      "Maybe you misclicked?",
-      "Try the green button 😌",
-      "One more time… please?",
-      "This is really the last chance…",
-      "Final final chance 😭",
-      "Okay… I won’t give up 😤"
-    ];
+  <!-- YES SCREEN -->
+  <div id="yesScreen" class="hidden">
+    <div class="yay">⁠С тобой каждый день становится особенным. 💖</div>
+    <p class="smallText">2. Пусть наша история только начинается.</p>
 
-    const askScreen = document.getElementById("askScreen");
-    const yesScreen = document.getElementById("yesScreen");
-    const questionText = document.getElementById("questionText");
-    const yesBtn = document.getElementById("yesBtn");
-    const noBtn = document.getElementById("noBtn");
+    <div class="photoWrap">
+      <img src="assets/us.jpg" alt="us"/>
+    </div>
 
-    let noCount = 0;
-    let yesScale = 1;
+    <div class="footerNote">Happy Valentine’s Day 🌸</div>
+  </div>
+</div>
 
-    noBtn.addEventListener("click", () => {
-      const txt = noTexts[Math.min(noCount, noTexts.length - 1)];
-      questionText.textContent = txt;
-      noCount++;
+<script>
+  // --- No button texts ---
+  const texts = [
+    "Are you sure? 🥺",
+    "Really sure?",
+    "Like… 100% sure?",
+    "Think again 😳",
+    "Please reconsider 🫶",
+    "My heart is getting nervous 💓",
+    "Don’t do this to me 😭",
+    "Last chance… maybe?",
+    "Are you absolutely sure??",
+    "I’ll be extra nice, promise 😇",
+    "Okay but… why no? 😔",
+    "You’re breaking my tiny pixel heart 💔",
+    "Let’s pretend you clicked Yes 😄",
+    "I’m gonna ask again nicely…",
+    "Still no? 🥲",
+    "Maybe you misclicked?",
+    "Try the green button 😌",
+    "One more time… please?",
+    "This is really the last chance…",
+    "Final final chance 😭",
+    "Okay… I won’t give up 😤"
+  ];
 
-      // Increase Yes button size each time
-      yesScale = Math.min(3.2, yesScale + 0.12);
-      yesBtn.style.transform = `scale(${yesScale})`;
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const text = document.getElementById("questionText");
+  const ask = document.getElementById("askScreen");
+  const yesScreen = document.getElementById("yesScreen");
 
-      // Optional: slightly fade No
-      noBtn.style.opacity = String(Math.max(0.45, 0.95 - noCount * 0.03));
+  let count = 0;
+  let yesScale = 1;
+
+  noBtn.addEventListener("click", () => {
+    text.textContent = texts[Math.min(count, texts.length - 1)];
+    count++;
+
+    yesScale = Math.min(3.2, yesScale + 0.12);
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    noBtn.style.opacity = String(Math.max(0.45, 0.95 - count * 0.03));
+  });
+
+  yesBtn.addEventListener("click", () => {
+    ask.classList.add("hidden");
+    yesScreen.classList.remove("hidden");
+    startHearts(); // ❤️ only when Yes is clicked
+  });
+
+  // --- Hearts animation (canvas) ---
+  // --- Hearts animation (minimal outline hearts) ---
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas(){
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.floor(window.innerWidth * dpr);
+  canvas.height = Math.floor(window.innerHeight * dpr);
+  canvas.style.width = window.innerWidth + "px";
+  canvas.style.height = window.innerHeight + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // draw in CSS pixels
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let hearts = [];
+let running = false;
+let rafId = null;
+
+function startHearts(){
+  hearts = [];
+  running = true;
+
+  // Clean amount: more on desktop, not crazy on mobile
+  const amount = Math.round(
+    Math.min(180, Math.max(90, window.innerWidth / 6))
+  );
+
+  for(let i=0;i<amount;i++){
+    const size = Math.random()*14 + 10; // smaller & cleaner
+    hearts.push({
+      x: Math.random()*window.innerWidth,
+      y: Math.random()*-window.innerHeight,
+      size,
+      speed: Math.random()*1.6 + 0.9,
+      sway: Math.random()*1.4 + 0.4,
+      phase: Math.random()*Math.PI*2,
+      rot: (Math.random()*18 - 9) * Math.PI/180, // -9..9 degrees
+      rotSpeed: (Math.random()*0.6 - 0.3) * 0.01,
+      alpha: Math.random()*0.25 + 0.35, // subtle
+      line: Math.random()*1.3 + 0.9,     // thin stroke
+      // soft pink palette (minimal, not rainbow)
+      hue: 340 + Math.random()*18,       // 340..358
+      sat: 70 + Math.random()*10,
+      light: 62 + Math.random()*10
     });
+  }
 
-    yesBtn.addEventListener("click", () => {
-      askScreen.classList.add("hidden");
-      yesScreen.classList.remove("hidden");
-      startConfetti();
-    });
+  if(rafId) cancelAnimationFrame(rafId);
+  animateHearts();
+}
 
-    // --- Confetti (simple canvas) ---
-    const canvas = document.getElementById("confetti");
-    const ctx = canvas.getContext("2d");
-    let W, H;
-    function resize(){
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
+function heartPath(ctx, size){
+  // centered heart path using bezier curves
+  const s = size;
+  ctx.beginPath();
+  ctx.moveTo(0, s*0.30);
+  ctx.bezierCurveTo(0, -s*0.15, -s*0.55, -s*0.10, -s*0.55, s*0.30);
+  ctx.bezierCurveTo(-s*0.55, s*0.65, -s*0.18, s*0.92, 0, s*1.10);
+  ctx.bezierCurveTo(s*0.18, s*0.92, s*0.55, s*0.65, s*0.55, s*0.30);
+  ctx.bezierCurveTo(s*0.55, -s*0.10, 0, -s*0.15, 0, s*0.30);
+  ctx.closePath();
+}
+
+function drawOutlineHeart(h){
+  ctx.save();
+  ctx.translate(h.x, h.y);
+  ctx.rotate(h.rot);
+
+  // outline only (minimal)
+  ctx.lineWidth = h.line;
+  ctx.strokeStyle = `hsla(${h.hue}, ${h.sat}%, ${h.light}%, ${h.alpha})`;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  heartPath(ctx, h.size);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function animateHearts(){
+  if(!running) return;
+
+  ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+
+  for(const h of hearts){
+    h.y += h.speed;
+    h.x += Math.sin((h.y*0.01) + h.phase) * h.sway;
+    h.rot += h.rotSpeed;
+
+    drawOutlineHeart(h);
+
+    if(h.y > window.innerHeight + 50){
+      h.y = -30;
+      h.x = Math.random()*window.innerWidth;
     }
-    window.addEventListener("resize", resize);
-    resize();
+  }
 
-    const pieces = [];
-    function rand(min,max){ return Math.random()*(max-min)+min; }
+  rafId = requestAnimationFrame(animateHearts);
+}
 
-    function spawnConfetti(amount=220){
-      pieces.length = 0;
-      for(let i=0;i<amount;i++){
-        pieces.push({
-          x: rand(0,W),
-          y: rand(-H, 0),
-          r: rand(3,7),
-          vx: rand(-1.5,1.5),
-          vy: rand(2,5),
-          rot: rand(0,Math.PI*2),
-          vr: rand(-0.2,0.2),
-          // no fixed colors requested: use random bright-ish via hsl
-          hue: Math.floor(rand(0,360)),
-          alpha: rand(0.7,1)
-        });
-      }
-    }
+</script>
 
-    let anim;
-    function draw(){
-      ctx.clearRect(0,0,W,H);
-      for(const p of pieces){
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vr;
-
-        if(p.y > H + 30){
-          p.y = rand(-80,-10);
-          p.x = rand(0,W);
-        }
-
-        ctx.save();
-        ctx.translate(p.x,p.y);
-        ctx.rotate(p.rot);
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = `hsla(${p.hue}, 90%, 60%, ${p.alpha})`;
-        ctx.fillRect(-p.r, -p.r, p.r*2, p.r*2);
-        ctx.restore();
-      }
-      anim = requestAnimationFrame(draw);
-    }
-
-    function startConfetti(){
-      spawnConfetti(260);
-      cancelAnimationFrame(anim);
-      draw();
-      // stop after some seconds (optional)
-      setTimeout(() => cancelAnimationFrame(anim), 9000);
-    }
-  </script>
 </body>
 </html>
-
